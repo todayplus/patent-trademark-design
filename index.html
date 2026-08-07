@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지식재산 심사 특례제도 안내 | IP Examination Fast-track Guide</title>
+<meta name="description" content="특허·상표·디자인 우선심사, 일괄심사, 비밀디자인, 일부심사등록, 신속심사 제도 총정리">
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#111826; --card:#161d2b; --card2:#1c2434; --card3:#222b3d;
+    --line:#252e40; --txt:#e6edf6; --sub:#8b97ad; --dim:#5f6b80;
+    --accent:#4f8cff; --ok:#22d3a7; --warn:#f0a83e; --no:#f0603e; --purple:#8b7bff;
+    --pat:#4f8cff; --tm:#22d3a7; --des:#f0883e; --sec:#8b7bff; --all:#e35d9a;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{--bg:#f4f6fb;--bg2:#fff;--card:#fff;--card2:#f7f9fd;--card3:#eef2f9;
+          --line:#e3e8f0;--txt:#141b2b;--sub:#5b667a;--dim:#8792a6}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    background-image:radial-gradient(900px 500px at 10% -10%,rgba(79,140,255,.13),transparent 60%),
+                     radial-gradient(800px 500px at 95% 0%,rgba(240,136,62,.09),transparent 55%);
+    background-attachment:fixed}
+  .wrap{max-width:1220px;margin:0 auto;padding:30px 20px 70px}
+  a{color:inherit}
+
+  /* ===== 공통 사이트 헤더 ===== */
+  .sitebar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 90%,transparent);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .sitebar-in{max-width:1220px;margin:0 auto;padding:0 20px;height:54px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+  .brand .mark{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),#8b7bff);color:#fff;font-size:14px;font-weight:800;letter-spacing:-.5px}
+  .brand .btxt{font-size:13.5px;font-weight:800;letter-spacing:-.2px;line-height:1.25;white-space:nowrap}
+  .brand .btxt small{display:block;font-size:10.5px;font-weight:500;color:var(--dim);letter-spacing:0;margin-top:1px}
+  .brand:hover .btxt{color:var(--accent)}
+  .tabs{display:flex;gap:5px;flex:none;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:7px 14px;border-radius:9px;text-decoration:none;font-size:12.5px;font-weight:700;
+    color:var(--sub);line-height:1.25;border:1px solid transparent;transition:.15s;white-space:nowrap}
+  .tab span{display:block;font-size:9.5px;font-weight:500;color:var(--dim);margin-top:1px}
+  .tab:hover{background:var(--card2);color:var(--txt)}
+  .tab.on{background:var(--card);border-color:var(--line);color:var(--txt);box-shadow:inset 0 -2px 0 var(--accent)}
+  .tab.on span{color:var(--sub)}
+
+  /* ===== 섹션 내비 ===== */
+  .topnav{position:sticky;top:54px;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin:-30px -20px 26px;padding:11px 20px;
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--sub);
+    text-decoration:none;white-space:nowrap;transition:.15s}
+  .topnav a:hover{background:var(--card2);color:var(--txt)}
+
+  header{margin-bottom:28px}
+  .eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--accent);
+    background:rgba(79,140,255,.13);padding:5px 11px;border-radius:6px;margin-bottom:12px}
+  h1{font-size:30px;font-weight:800;letter-spacing:-.7px}
+  h1 small{display:block;font-size:14px;font-weight:500;color:var(--sub);letter-spacing:0;margin-top:6px}
+  .lede{margin-top:14px;font-size:14.5px;color:var(--sub);max-width:790px}
+
+  section{margin-top:44px;scroll-margin-top:124px}
+  h2{font-size:20px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+  h2::before{content:'';width:4px;height:19px;background:var(--accent);border-radius:2px}
+  h2 small{font-size:12px;font-weight:500;color:var(--dim);letter-spacing:0}
+  .sec-desc{margin:9px 0 18px;font-size:13.5px;color:var(--sub);max-width:840px}
+  h3{font-size:15px;font-weight:700;margin-bottom:10px}
+  h3 small{font-weight:500;color:var(--dim);font-size:11px}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:13px;margin-top:22px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 17px;position:relative;overflow:hidden}
+  .kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--k)}
+  .kpi .l{font-size:11.5px;color:var(--sub);font-weight:600}
+  .kpi .v{font-size:23px;font-weight:800;margin-top:5px;letter-spacing:-.5px}
+  .kpi .v span{font-size:12.5px;font-weight:600;color:var(--sub)}
+  .kpi .s{font-size:11px;color:var(--dim);margin-top:3px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:16px}
+
+  /* 제도 지도 */
+  .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .mcol{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+  .mcol .mh{padding:12px 16px;color:#fff;font-size:13px;font-weight:800;letter-spacing:.2px}
+  .mcol .mh em{font-style:normal;font-weight:500;font-size:10.5px;opacity:.85;display:block;margin-top:1px}
+  .mcol .mb{padding:8px 12px 14px}
+  .mitem{display:flex;gap:10px;align-items:flex-start;padding:10px 8px;border-radius:9px;text-decoration:none;transition:.13s}
+  .mitem:hover{background:var(--card2)}
+  .mitem .mi{flex:none;font-size:14px;line-height:1.3}
+  .mitem .mt{font-size:13px;font-weight:700}
+  .mitem .md{font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.5}
+
+  /* 상세 카드 */
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .pbar{height:3px}
+  .ph{padding:18px 20px 15px;border-bottom:1px solid var(--line)}
+  .ptag{font-size:10px;font-weight:800;letter-spacing:.6px;color:var(--dim)}
+  .pname{font-size:17px;font-weight:800;letter-spacing:-.3px;margin-top:4px}
+  .pen{font-size:11px;color:var(--dim);margin-top:3px}
+  .plaw{display:inline-block;margin-top:9px;font-size:10.5px;font-weight:700;color:var(--sub);
+    background:var(--card3);border-radius:5px;padding:3px 8px}
+  .pb{padding:6px 20px 18px;flex:1}
+  .row{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+  .row:last-child{border:0}
+  .row .rk{flex:none;width:74px;color:var(--dim);font-weight:600}
+  .row .rv{flex:1}
+  .pwhy{background:var(--card2);border-radius:10px;padding:11px 13px;margin:2px 0 6px;
+    font-size:12.5px;color:var(--sub);line-height:1.6}
+  .pwhy b{color:var(--txt);font-weight:600}
+
+  .badge{display:inline-block;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:5px;letter-spacing:.3px;margin-left:5px}
+  .b-must{background:rgba(240,96,62,.16);color:#f0603e}
+  .b-fast{background:rgba(34,211,167,.15);color:var(--ok)}
+  .b-key{background:rgba(79,140,255,.15);color:var(--accent)}
+  .b-chk{background:rgba(240,168,62,.16);color:var(--warn)}
+
+  .tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:700px}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--card2);font-size:11px;font-weight:800;color:var(--sub);letter-spacing:.4px;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--card2)}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* 사유 리스트 */
+  .reasons{display:grid;gap:7px;margin-top:4px}
+  .rsn{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--sub);line-height:1.55}
+  .rsn::before{content:'';flex:none;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:8px}
+  .rsn b{color:var(--txt);font-weight:600}
+
+  /* 진단 */
+  .diag{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .field{margin-bottom:16px}
+  .field>label{display:block;font-size:11.5px;font-weight:700;color:var(--sub);margin-bottom:8px}
+  .segs{display:flex;gap:7px;flex-wrap:wrap}
+  .seg{padding:9px 15px;border-radius:9px;border:1px solid var(--line);background:var(--card2);
+    color:var(--sub);font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit}
+  .seg:hover{color:var(--txt)}
+  .seg.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:8px}
+  .chk{display:flex;gap:9px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);
+    border-radius:10px;background:var(--card2);cursor:pointer;transition:.15s;font-size:12.5px}
+  .chk:hover{border-color:var(--dim)}
+  .chk input{margin-top:3px;accent-color:var(--accent);flex:none}
+  .chk.on{border-color:var(--accent);background:rgba(79,140,255,.07)}
+  .chk em{display:block;font-style:normal;font-size:10.5px;color:var(--dim);margin-top:1px}
+  .results{margin-top:18px;display:grid;gap:10px}
+  .res{border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:var(--card2);display:flex;gap:13px;align-items:flex-start}
+  .res .ic{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+  .res.a .ic{background:var(--no)} .res.b .ic{background:var(--ok)} .res.c .ic{background:var(--dim)}
+  .res.a{border-color:rgba(240,96,62,.35)} .res.b{border-color:rgba(34,211,167,.3)}
+  .res .rt{font-size:13.5px;font-weight:700}
+  .res .rr{font-size:12px;color:var(--sub);margin-top:3px;line-height:1.55}
+  .res .rr b{color:var(--txt);font-weight:600}
+
+  .tp{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sec);border-radius:11px;padding:16px 18px}
+  .tp .q{font-size:13.5px;font-weight:700;margin-bottom:7px}
+  .tp .a{font-size:12.5px;color:var(--sub);line-height:1.65}
+  .tp .a b{color:var(--txt);font-weight:600}
+
+  .note{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:14px 16px;
+    font-size:12.5px;color:var(--sub);line-height:1.65}
+  .note b{color:var(--txt)}
+  .warnbox{border-color:rgba(240,168,62,.35);background:rgba(240,168,62,.07)}
+  .redbox{border-color:rgba(240,96,62,.3);background:rgba(240,96,62,.06)}
+
+  .lnk{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card);
+    border:1px solid var(--line);border-radius:11px;text-decoration:none;transition:.15s}
+  .lnk:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .lnk .lt{flex:1;min-width:0}
+  .lnk .lk{font-size:13px;font-weight:700}
+  .lnk .le{font-size:11px;color:var(--dim);margin-top:1px}
+
+  footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:1.8}
+  @media(max-width:600px){
+    .wrap{padding:22px 14px 50px}h1{font-size:23px}.row .rk{width:64px}
+    .sitebar-in{height:50px;padding:0 14px;gap:8px}.brand .btxt small{display:none}
+    .tab{padding:6px 10px;font-size:11.5px}.tab span{display:none}
+    .topnav{top:50px}section{scroll-margin-top:112px}
+  }
+  @media print{body{background:#fff}.sitebar,.topnav{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="sitebar">
+  <div class="sitebar-in">
+    <a class="brand" href="index.html">
+      <span class="mark">R</span>
+      <span class="btxt">R&amp;D Support Hub<small>정부 R&amp;D 지원기관 · 지원사업 안내</small></span>
+    </a>
+    <div class="tabs">
+      <a class="tab" href="index.html">기관 링크<span>Agency Links</span></a>
+      <a class="tab" href="tips.html">TIPS 안내<span>TIPS Guide</span></a>
+      <a class="tab" href="ip.html">지식재산 제도<span>IP Systems</span></a>
+    </div>
+  </div>
+</nav>
+<script>
+(function(){
+  var p = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.tab').forEach(function(t){
+    if(t.getAttribute('href') === p) t.classList.add('on');
+  });
+})();
+</script>
+
+<div class="wrap">
+
+<nav class="topnav">
+  <a href="#intro">왜 필요한가</a>
+  <a href="#map">제도 지도</a>
+  <a href="#compare">한눈에 비교</a>
+  <a href="#patent">특허 제도</a>
+  <a href="#trademark">상표 제도</a>
+  <a href="#design">디자인 제도</a>
+  <a href="#reasons">우선심사 신청사유</a>
+  <a href="#diag">상황별 추천</a>
+  <a href="#caution">실무 주의사항</a>
+  <a href="#talking">상담 Q&amp;A</a>
+  <a href="#links">공식 링크</a>
+</nav>
+
+<header>
+  <span class="eyebrow">지식재산처 · KIPO — 심사 특례제도</span>
+  <h1>지식재산 심사 특례제도 안내
+    <small>IP Examination Fast-track &amp; Special Systems · 특허 · 상표 · 디자인</small>
+  </h1>
+  <p class="lede">
+    출원만 해두고 기다리면 권리 확보까지 <b>1년을 훌쩍 넘깁니다.</b>
+    그 사이에 제품이 출시되고, 경쟁사가 따라오고, 투자 실사가 진행됩니다.
+    아래 7개 제도는 <b>"언제 권리를 손에 쥘 것인가"를 기업이 직접 설계</b>할 수 있게 해주는 장치입니다.<br>
+    <span style="font-size:12.5px;color:var(--dim)">Seven KIPO systems that let applicants control the timing and disclosure of their IP rights.</span>
+  </p>
+
+  <div class="kpis">
+    <div class="kpi" style="--k:var(--pat)"><div class="l">특허 우선심사</div><div class="v">약 2~6<span>개월</span></div><div class="s">일반 대비 대폭 단축</div></div>
+    <div class="kpi" style="--k:var(--all)"><div class="l">특허 일괄심사</div><div class="v">동시<span> 권리화</span></div><div class="s">특허·상표·디자인 묶음</div></div>
+    <div class="kpi" style="--k:var(--tm)"><div class="l">상표 우선심사</div><div class="v">약 2~3<span>개월</span></div><div class="s">브랜드 조기 확보</div></div>
+    <div class="kpi" style="--k:var(--des)"><div class="l">디자인 일부심사</div><div class="v">7<span>개 물품류</span></div><div class="s">유행성 품목 의무 적용</div></div>
+    <div class="kpi" style="--k:var(--sec)"><div class="l">비밀디자인</div><div class="v">최대 3<span>년 비공개</span></div><div class="s">출시 시점까지 은닉</div></div>
+  </div>
+</header>
+
+<!-- ===== 1. 왜 필요한가 ===== -->
+<section id="intro">
+  <h2>왜 필요한가 <small>Why it matters</small></h2>
+  <p class="sec-desc">
+    고객사에게 제도를 설명하기 전에, <b>"기다리면 어떤 손해가 생기는가"</b>를 먼저 짚는 것이 설득력이 높습니다.
+    심사 특례는 비용이 아니라 <b>시간을 사는 투자</b>라는 프레임으로 접근하십시오.
+  </p>
+  <div class="grid3">
+    <div class="card">
+      <h3>① 심사 대기라는 현실</h3>
+      <p style="font-size:12.5px;color:var(--sub)">
+        특허는 심사청구 후 첫 심사 결과를 받기까지 통상 <b>1년 이상</b>이 걸립니다.
+        상표와 디자인도 출원 급증으로 대기가 길어졌습니다. 그동안 출원인은
+        <b>등록 여부를 모른 채</b> 사업을 진행해야 합니다.
+      </p>
+    </div>
+    <div class="card">
+      <h3>② 권리 없는 기간의 위험</h3>
+      <p style="font-size:12.5px;color:var(--sub)">
+        등록 전에는 침해금지청구를 할 수 없습니다. 모방품이 나와도
+        경고장 이상의 조치가 어렵고, 온라인 플랫폼의 위조품 신고도
+        <b>등록번호가 있어야</b> 실효성이 생깁니다.
+      </p>
+    </div>
+    <div class="card">
+      <h3>③ 사업 이벤트와의 시차</h3>
+      <p style="font-size:12.5px;color:var(--sub)">
+        투자 유치, 정부과제 신청, 조달 등록, 해외 진출, 전시회 출품은
+        모두 <b>등록 권리를 요구</b>합니다. 심사가 사업 일정을 따라오지 못하면
+        기회 자체가 사라집니다.
+      </p>
+    </div>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <b>핵심 메시지</b> — 심사 특례제도는 <b>등록 가능성을 높여주는 제도가 아니라 순서를 앞당기는 제도</b>입니다.
+    거절될 출원은 더 빨리 거절됩니다. 그래서 오히려 <b>사업 판단을 조기에 내릴 수 있다</b>는 점도 실질적 이점입니다.
+  </div>
+</section>
+
+<!-- ===== 2. 제도 지도 ===== -->
+<section id="map">
+  <h2>권리별 제도 지도 <small>Which system applies to which right</small></h2>
+  <p class="sec-desc">7개 제도는 목적에 따라 <b>속도(빨리)</b>, <b>동시성(같이)</b>, <b>비공개(숨기기)</b> 세 갈래로 나뉩니다.</p>
+  <div class="map">
+    <div class="mcol">
+      <div class="mh" style="background:var(--pat)">특허 · 실용신안<em>Patent &amp; Utility Model</em></div>
+      <div class="mb">
+        <a class="mitem" href="#p-priority"><span class="mi">⚡</span><span><span class="mt">특허 우선심사제도</span><span class="md">정해진 신청사유에 해당하면 심사 순위를 앞당김</span></span></a>
+        <a class="mitem" href="#p-batch"><span class="mi">🧩</span><span><span class="mt">특허 일괄심사제도</span><span class="md">하나의 제품과 관련된 여러 권리를 같은 시기에 심사</span></span></a>
+      </div>
+    </div>
+    <div class="mcol">
+      <div class="mh" style="background:var(--tm)">상표<em>Trademark</em></div>
+      <div class="mb">
+        <a class="mitem" href="#t-priority"><span class="mi">⚡</span><span><span class="mt">상표 우선심사제도</span><span class="md">사용 중이거나 모방 피해가 있는 상표를 먼저 심사</span></span></a>
+        <a class="mitem" href="#p-batch"><span class="mi">🧩</span><span><span class="mt">일괄심사 대상 포함</span><span class="md">제품명·로고를 특허·디자인과 함께 신청 가능</span></span></a>
+      </div>
+    </div>
+    <div class="mcol">
+      <div class="mh" style="background:var(--des)">디자인<em>Design</em></div>
+      <div class="mb">
+        <a class="mitem" href="#d-priority"><span class="mi">⚡</span><span><span class="mt">디자인 우선심사제도</span><span class="md">심사등록출원의 심사 순위를 앞당김</span></span></a>
+        <a class="mitem" href="#d-partial"><span class="mi">📐</span><span><span class="mt">디자인일부심사등록제도</span><span class="md">유행성 7개 물품류는 실체심사 일부 생략, 의무 적용</span></span></a>
+        <a class="mitem" href="#d-fast"><span class="mi">🚀</span><span><span class="mt">디자인 신속심사제도</span><span class="md">일부심사등록출원을 한 번 더 앞당기는 제도</span></span></a>
+        <a class="mitem" href="#d-secret"><span class="mi">🔒</span><span><span class="mt">비밀디자인제도</span><span class="md">등록 후에도 최대 3년간 도면을 공개하지 않음</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. 비교표 ===== -->
+<section id="compare">
+  <h2>7개 제도 한눈에 비교 <small>Side-by-side comparison</small></h2>
+  <p class="sec-desc">상담 자리에서 이 표 하나로 전체 그림을 잡을 수 있습니다.</p>
+  <div class="tscroll">
+    <table>
+      <thead><tr>
+        <th>제도<br><span style="font-weight:500">System</span></th>
+        <th>대상 권리</th><th>목적</th><th>신청 시기</th><th>핵심 요건</th><th>기대 효과</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>특허 우선심사</strong><br><span style="color:var(--dim)">Accelerated Exam.</span></td>
+          <td class="num">특허 · 실용신안</td><td>속도</td><td class="num">심사청구 후<br>등록 전</td>
+          <td>법정 신청사유 중 1개 이상 해당 + 신청서·설명서 제출</td>
+          <td>심사 착수 대폭 앞당김</td>
+        </tr>
+        <tr>
+          <td><strong>특허 일괄심사</strong><br><span style="color:var(--dim)">Batch Exam.</span></td>
+          <td class="num">특허·실용신안<br>상표·디자인</td><td>동시성</td><td class="num">심사청구 후</td>
+          <td>하나의 제품·서비스와 관련된 동일 출원인의 복수 출원</td>
+          <td>권리 포트폴리오 동시 확보</td>
+        </tr>
+        <tr>
+          <td><strong>상표 우선심사</strong><br><span style="color:var(--dim)">TM Accelerated</span></td>
+          <td class="num">상표</td><td>속도</td><td class="num">출원 후<br>등록 전</td>
+          <td>지정상품 전부 사용(준비) 중, 제3자 무단사용, 조약 우선권 기초 등</td>
+          <td>브랜드 조기 등록, 모방 대응</td>
+        </tr>
+        <tr>
+          <td><strong>디자인 우선심사</strong><br><span style="color:var(--dim)">Design Accelerated</span></td>
+          <td class="num">디자인<br>(심사등록출원)</td><td>속도</td><td class="num">출원 후<br>등록 전</td>
+          <td>제3자 실시, 실시(준비) 중, 긴급처리 필요 등 법정 사유</td>
+          <td>제품 출시 전 권리 확보</td>
+        </tr>
+        <tr>
+          <td><strong>비밀디자인</strong><br><span style="color:var(--dim)">Secret Design</span></td>
+          <td class="num">디자인</td><td>비공개</td><td class="num">출원일 ~<br>최초 등록료 납부일</td>
+          <td>비밀 기간 지정(설정등록일부터 최대 3년)</td>
+          <td>출시 전 디자인 유출·모방 차단</td>
+        </tr>
+        <tr>
+          <td><strong>디자인일부심사등록</strong><br><span style="color:var(--dim)">Partial Exam. Reg.</span></td>
+          <td class="num">디자인</td><td>속도(구조)</td><td class="num">출원 시<br>(해당 류는 의무)</td>
+          <td>유행성이 강한 7개 물품류에 해당</td>
+          <td>신규성 등 일부 심사 생략, 조기 등록</td>
+        </tr>
+        <tr>
+          <td><strong>디자인 신속심사</strong><br><span style="color:var(--dim)">Expedited Exam.</span></td>
+          <td class="num">디자인<br>(일부심사등록출원)</td><td>속도</td><td class="num">출원 후<br>등록 전</td>
+          <td>일부심사등록출원 + 제3자 실시·실시(준비) 중·정보제공 등</td>
+          <td>가장 빠른 디자인 권리화 경로</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note warnbox" style="margin-top:12px">
+    <b>⚠ 수수료·처리기간 확인 필요</b> — 관납료와 평균 처리기간은 「특허료 등의 징수규칙」 개정과 심사 적체 상황에 따라
+    수시로 변동됩니다. 본 자료의 기간 표기는 <b>실무상 통용되는 개략치</b>이며,
+    실제 견적·일정 안내 시에는 반드시 지식재산처 공식 페이지와 수수료 고시를 확인하십시오.
+  </div>
+</section>
+
+<!-- ===== 4. 특허 ===== -->
+<section id="patent">
+  <h2>특허 · 실용신안 제도 <small>Patent &amp; Utility Model</small></h2>
+  <div class="grid2">
+
+    <article class="pcard" id="p-priority">
+      <div class="pbar" style="background:var(--pat)"></div>
+      <div class="ph">
+        <div class="ptag">SPEED · 심사 순위 조정</div>
+        <div class="pname">특허 우선심사제도 <span class="badge b-key">가장 널리 쓰임</span></div>
+        <div class="pen">Accelerated Examination for Patents</div>
+        <div class="plaw">특허법 제61조 · 실용신안법 준용</div>
+      </div>
+      <div class="pb">
+        <div class="pwhy">
+          <b>취지</b> — 모든 출원을 접수 순서대로만 심사하면, 당장 권리가 필요한 출원인이 손해를 봅니다.
+          그래서 <b>사회적·경제적으로 긴급한 사정이 있는 출원</b>에 한해 심사 순위를 앞당겨 주는 예외 장치입니다.
+        </div>
+        <div class="row"><span class="rk">전제조건</span><span class="rv"><b>심사청구가 되어 있어야</b> 신청 가능 (출원과 동시에 심사청구 + 우선심사 신청이 일반적)</span></div>
+        <div class="row"><span class="rk">신청주체</span><span class="rv">출원인 또는 <b>이해관계인</b> (제3자가 실시 중인 경우 그 제3자도 가능)</span></div>
+        <div class="row"><span class="rk">제출서류</span><span class="rv">우선심사 신청서 + <b>우선심사 신청 설명서</b> (해당 사유 및 증빙 기재)</span></div>
+        <div class="row"><span class="rk">선행조사</span><span class="rv">사유에 따라 <b>전문기관 선행기술조사 의뢰</b>가 요구되는 경우가 있으며, 이때 조사비용이 별도 발생</span></div>
+        <div class="row"><span class="rk">효과</span><span class="rv">일반 출원 대비 심사 착수가 크게 앞당겨짐 <span class="badge b-chk">기간 확인</span></span></div>
+        <div class="row"><span class="rk">주의</span><span class="rv" style="color:var(--warn)">신청이 <b>인정되지 않으면 일반 순위로 복귀</b>. 사유 소명이 부실하면 시간과 비용만 소모</span></div>
+      </div>
+    </article>
+
+    <article class="pcard" id="p-batch">
+      <div class="pbar" style="background:var(--all)"></div>
+      <div class="ph">
+        <div class="ptag">TIMING · 권리 동시 확보</div>
+        <div class="pname">특허 일괄심사제도 <span class="badge b-fast">제품 출시 전략용</span></div>
+        <div class="pen">Batch Examination (One-Stop Review)</div>
+        <div class="plaw">특허·실용신안·상표·디자인 심사사무취급규정</div>
+      </div>
+      <div class="pb">
+        <div class="pwhy">
+          <b>취지</b> — 하나의 제품에는 보통 <b>기술(특허) + 브랜드(상표) + 외관(디자인)</b>이 함께 붙습니다.
+          그런데 각각 따로 심사받으면 등록 시점이 제각각이 되어, 정작 출시일에는 권리가 반쪽만 준비됩니다.
+          이를 묶어서 <b>비슷한 시기에 심사·등록</b>되도록 맞춰주는 제도입니다.
+        </div>
+        <div class="row"><span class="rk">핵심가치</span><span class="rv">개별 속도가 아니라 <b>"출시일에 맞춘 동시 권리화"</b>가 목적</span></div>
+        <div class="row"><span class="rk">대상</span><span class="rv">동일 출원인의, <b>하나의 제품 또는 서비스</b>와 관련된 특허·실용신안·상표·디자인 출원</span></div>
+        <div class="row"><span class="rk">전제조건</span><span class="rv">각 출원의 <b>심사청구 완료</b> (특허·실용신안의 경우)</span></div>
+        <div class="row"><span class="rk">제출서류</span><span class="rv">일괄심사 신청서 + <b>사업계획·출시 일정 등 관련 자료</b> (제품 연관성 소명이 핵심)</span></div>
+        <div class="row"><span class="rk">효과</span><span class="rv">권리 공백 없는 포트폴리오 확보, 투자 실사·조달 등록·해외 진출 시 일괄 제시 가능</span></div>
+        <div class="row"><span class="rk">주의</span><span class="rv" style="color:var(--warn)">신청 가능 <b>건수 상한과 세부 요건</b>이 규정에 정해져 있으므로 사전 확인 필요 <span class="badge b-chk">확인</span></span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 5. 상표 ===== -->
+<section id="trademark">
+  <h2>상표 제도 <small>Trademark</small></h2>
+  <div class="grid2">
+    <article class="pcard" id="t-priority">
+      <div class="pbar" style="background:var(--tm)"></div>
+      <div class="ph">
+        <div class="ptag">SPEED · 브랜드 조기 확보</div>
+        <div class="pname">상표 우선심사제도</div>
+        <div class="pen">Accelerated Examination for Trademarks</div>
+        <div class="plaw">상표법 제53조</div>
+      </div>
+      <div class="pb">
+        <div class="pwhy">
+          <b>취지</b> — 상표는 <b>이미 시장에서 쓰고 있는 이름</b>인 경우가 대부분입니다.
+          등록이 늦어지는 동안 모방자가 먼저 등록하거나 유사 브랜드가 난립하면 회복이 어렵습니다.
+          실제 사용 중이거나 침해 위험이 임박한 상표를 먼저 심사해 주는 제도입니다.
+        </div>
+        <div class="row"><span class="rk">대표사유</span><span class="rv">
+          ① 출원인이 <b>지정상품 전부에 대해 상표를 사용 중이거나 사용 준비 중</b>인 경우<br>
+          ② 제3자가 정당한 사유 없이 <b>업으로서 무단 사용</b> 중인 경우<br>
+          ③ <b>조약에 의한 우선권 주장</b>의 기초가 되는 출원 (해외 출원 예정)<br>
+          ④ <b>마드리드 국제출원</b>의 기초가 되는 출원<br>
+          ⑤ 전문기관에 <b>상표검색을 의뢰</b>한 경우
+        </span></div>
+        <div class="row"><span class="rk">증빙</span><span class="rv">사업자등록증, 제품 사진, 홈페이지·쇼핑몰 화면, 카탈로그, 계약서 등 <b>사용 사실을 보여주는 자료</b></span></div>
+        <div class="row"><span class="rk">효과</span><span class="rv">일반 심사 대비 대폭 단축 <span class="badge b-chk">기간 확인</span> · 온라인 위조품 신고, 프랜차이즈 계약, 입점 심사 등에 즉시 활용</span></div>
+        <div class="row"><span class="rk">실무팁</span><span class="rv">사용 준비 중인 경우에도 <b>구체적 준비 정황</b>(발주서, 디자인 시안, 도메인 등록 등)을 제시하면 인정 가능성이 높아집니다</span></div>
+      </div>
+    </article>
+
+    <div class="card">
+      <h3>상표 우선심사를 권해야 할 상황 <small>When to recommend</small></h3>
+      <div class="reasons" style="margin-top:12px">
+        <div class="rsn"><span><b>이미 판매 중인 브랜드</b>인데 출원만 해둔 상태 — 무단 선점 리스크가 실재합니다.</span></div>
+        <div class="rsn"><span><b>온라인 플랫폼 위조품 대응</b>이 필요한 경우 — 대부분 등록번호를 요구합니다.</span></div>
+        <div class="rsn"><span><b>가맹·라이선스 계약</b>을 앞둔 경우 — 상대방이 등록 상표를 전제로 협상합니다.</span></div>
+        <div class="rsn"><span><b>해외 출원 6개월 시한</b>이 다가오는 경우 — 조약 우선권 기초 출원으로 신청 가능합니다.</span></div>
+        <div class="rsn"><span><b>투자·M&amp;A 실사</b>가 예정된 경우 — 출원 중과 등록 완료의 평가가 다릅니다.</span></div>
+      </div>
+      <div class="note" style="margin-top:14px">
+        <b>주의</b> — 우선심사는 <b>등록 가능성과 무관</b>합니다. 식별력이 약하거나 선등록 유사상표가 있으면
+        더 빨리 거절이유를 받게 됩니다. 신청 전 <b>선행상표 검색</b>을 먼저 권하는 것이 순서입니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. 디자인 ===== -->
+<section id="design">
+  <h2>디자인 제도 <small>Design — 4가지 제도</small></h2>
+  <p class="sec-desc">
+    디자인은 네 제도가 서로 맞물려 있어 가장 헷갈리는 영역입니다.
+    <b>먼저 물품류를 확인</b>해서 심사등록인지 일부심사등록인지 갈래를 정한 뒤, 속도와 비공개 옵션을 얹는 순서로 설명하십시오.
+  </p>
+
+  <div class="grid2">
+    <article class="pcard" id="d-partial">
+      <div class="pbar" style="background:var(--des)"></div>
+      <div class="ph">
+        <div class="ptag">STRUCTURE · 심사 방식 자체가 다름</div>
+        <div class="pname">디자인일부심사등록제도 <span class="badge b-must">해당 류는 의무</span></div>
+        <div class="pen">Design Partial Examination Registration</div>
+        <div class="plaw">디자인보호법 제2조 · 제62조 등</div>
+      </div>
+      <div class="pb">
+        <div class="pwhy">
+          <b>취지</b> — 의류·잡화·문구처럼 <b>유행 주기가 짧은 물품</b>은 심사에 1년을 쓰면 등록될 무렵 이미 시장에서 사라집니다.
+          그래서 신규성·창작비용이성 같은 <b>실체 요건 일부를 심사하지 않고 빠르게 등록</b>시키고,
+          문제가 있으면 등록 후 이의신청으로 걸러내는 구조입니다.
+        </div>
+        <div class="row"><span class="rk">대상 물품류</span><span class="rv">
+          로카르노 분류 기준 <b>7개 류는 반드시 일부심사등록출원</b>으로만 출원<br>
+          <b>제1류</b> 식품 / <b>제2류</b> 의류·패션잡화용품 / <b>제3류</b> 여행용품·케이스·양산·신변용품 /
+          <b>제5류</b> 섬유제품·인조 및 천연 시트직물류 / <b>제9류</b> 물품 운송·처리용 포장 및 용기 /
+          <b>제11류</b> 장식용품 / <b>제19류</b> 문방구·사무용품·미술재료·교육자재
+        </span></div>
+        <div class="row"><span class="rk">생략 항목</span><span class="rv">신규성, 창작비용이성 등 <b>선행디자인 대비 판단의 상당 부분</b>을 심사하지 않음</span></div>
+        <div class="row"><span class="rk">심사 항목</span><span class="rv">디자인의 정의 부합, 공업상 이용가능성, 부등록 사유, 방식 요건 등은 <b>여전히 심사</b></span></div>
+        <div class="row"><span class="rk">보완 장치</span><span class="rv"><b>정보제공</b>(누구든지, 심사 중) + <b>이의신청</b>(등록공고일 후 <b>3개월 이내</b>, 누구든지)</span></div>
+        <div class="row"><span class="rk">양면성</span><span class="rv" style="color:var(--warn)">빠른 대신 <b>권리 안정성이 상대적으로 약함</b>. 무효 위험을 안고 가는 구조임을 반드시 안내</span></div>
+      </div>
+    </article>
+
+    <article class="pcard" id="d-fast">
+      <div class="pbar" style="background:var(--ok)"></div>
+      <div class="ph">
+        <div class="ptag">SPEED · 일부심사 전용 가속</div>
+        <div class="pname">디자인 신속심사(등록)제도 <span class="badge b-fast">최단 경로</span></div>
+        <div class="pen">Expedited Examination for Partial-Exam Designs</div>
+        <div class="plaw">디자인보호법 및 시행규칙</div>
+      </div>
+      <div class="pb">
+        <div class="pwhy">
+          <b>취지</b> — 일부심사등록만으로도 빠르지만, <b>모방품이 이미 시장에 풀린 경우</b>에는 그것도 늦습니다.
+          일부심사등록출원 중에서도 특별히 급한 건을 한 번 더 앞으로 당겨주는 <b>이중 가속 장치</b>입니다.
+        </div>
+        <div class="row"><span class="rk">대상</span><span class="rv"><b>디자인일부심사등록출원에 한정</b> (심사등록출원은 우선심사로 처리)</span></div>
+        <div class="row"><span class="rk">주요사유</span><span class="rv">
+          ① 출원 후 제3자가 <b>업으로서 무단 실시</b> 중인 경우<br>
+          ② 출원인이 <b>실시 중이거나 실시 준비 중</b>인 경우<br>
+          ③ 해당 출원에 대해 <b>정보제공이 있는 경우</b>
+        </span></div>
+        <div class="row"><span class="rk">효과</span><span class="rv">디자인 권리화 경로 중 <b>가장 빠른 등록</b>이 가능 <span class="badge b-chk">기간 확인</span></span></div>
+        <div class="row"><span class="rk">활용</span><span class="rv">시즌 상품, 패션·잡화 신상품, 전시회 직전 출품 제품, 카피 대응이 급한 건</span></div>
+      </div>
+    </article>
+
+    <article class="pcard" id="d-priority">
+      <div class="pbar" style="background:var(--pat)"></div>
+      <div class="ph">
+        <div class="ptag">SPEED · 심사등록출원용</div>
+        <div class="pname">디자인 우선심사제도</div>
+        <div class="pen">Accelerated Examination for Designs</div>
+        <div class="plaw">디자인보호법 제61조</div>
+      </div>
+      <div class="pb">
+        <div class="pwhy">
+          <b>취지</b> — 특허 우선심사의 디자인판입니다. 일부심사 대상이 아닌
+          <b>일반 디자인심사등록출원</b>에 대해, 긴급한 사정이 있으면 순위를 앞당겨 줍니다.
+        </div>
+        <div class="row"><span class="rk">대상</span><span class="rv"><b>디자인심사등록출원</b> (일부심사등록출원은 신속심사로)</span></div>
+        <div class="row"><span class="rk">주요사유</span><span class="rv">
+          ① 출원 후 제3자가 업으로서 무단 실시 중<br>
+          ② 출원인이 실시 중 또는 실시 준비 중<br>
+          ③ 긴급처리 필요: 방위산업, 녹색기술·기후대응, 수출 촉진, 국가·지자체 직무,
+             <b>벤처기업 확인기업</b>, <b>기술혁신형 중소기업</b>, 국가 R&amp;D 결과물,
+             조약 우선권 주장의 기초, 전문기관 선행디자인조사 의뢰 등
+        </span></div>
+        <div class="row"><span class="rk">효과</span><span class="rv">제품 출시·전시회·해외 출원 일정에 맞춘 권리 확보</span></div>
+        <div class="row"><span class="rk">실무팁</span><span class="rv"><b>벤처·이노비즈 인증 보유 기업</b>은 별도 사정 없이도 사유에 해당하는 경우가 많으니 먼저 확인하십시오</span></div>
+      </div>
+    </article>
+
+    <article class="pcard" id="d-secret">
+      <div class="pbar" style="background:var(--sec)"></div>
+      <div class="ph">
+        <div class="ptag">CONFIDENTIALITY · 공개 시점 통제</div>
+        <div class="pname">비밀디자인제도 <span class="badge b-key">출시 전략의 핵심</span></div>
+        <div class="pen">Secret Design System</div>
+        <div class="plaw">디자인보호법 제43조</div>
+      </div>
+      <div class="pb">
+        <div class="pwhy">
+          <b>취지</b> — 디자인은 등록되면 도면이 공보에 실려 <b>누구나 볼 수 있게</b> 됩니다.
+          아직 출시하지 않은 신제품이라면, 등록과 동시에 경쟁사에게 설계도를 넘기는 셈이 됩니다.
+          <b>권리는 확보하되 공개는 미루는</b> 제도입니다.
+        </div>
+        <div class="row"><span class="rk">청구시기</span><span class="rv">디자인등록출원일부터 <b>최초의 디자인등록료를 내는 날까지</b></span></div>
+        <div class="row"><span class="rk">비밀기간</span><span class="rv">설정등록일부터 <b>최대 3년</b> 이내에서 출원인이 지정</span></div>
+        <div class="row"><span class="rk">기간변경</span><span class="rv">지정한 기간의 <b>연장 또는 단축 청구 가능</b> (출시 일정이 바뀌면 조정)</span></div>
+        <div class="row"><span class="rk">공보게재</span><span class="rv">서지사항 등만 게재되고 <b>도면은 비밀기간 만료 후 게재</b></span></div>
+        <div class="row"><span class="rk">열람예외</span><span class="rv">출원인 동의, 이해관계인의 정당한 청구, 법원·심판 절차상 요구 등의 경우 열람 가능</span></div>
+        <div class="row"><span class="rk">권리행사 제약</span><span class="rv" style="color:var(--no)">
+          비밀디자인은 <b>침해금지청구권 행사 전에 특허청장으로부터 증명받은 서면을 제시하여 경고</b>해야 합니다.
+          또한 침해자의 <b>과실 추정 규정이 적용되지 않아</b> 손해배상 입증 부담이 커집니다.
+        </span></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="note redbox" style="margin-top:16px">
+    <b>비밀디자인의 트레이드오프를 반드시 설명하십시오</b> — "숨길 수 있어 좋다"로만 안내하면 나중에 분쟁 단계에서 문제가 됩니다.
+    공개되지 않은 권리는 <b>제3자가 알 수 없으므로</b>, 법이 그만큼 권리 행사에 제약을 둡니다.
+    출시가 임박했거나 이미 시장에 노출된 디자인이라면 비밀디자인의 실익은 크지 않습니다.
+    <b>출시 전 은닉 필요성 vs 즉시 권리행사 가능성</b> 중 무엇이 급한지로 판단하십시오.
+  </div>
+</section>
+
+<!-- ===== 7. 우선심사 사유 ===== -->
+<section id="reasons">
+  <h2>특허 우선심사 신청사유 <small>Grounds for accelerated examination</small></h2>
+  <p class="sec-desc">
+    고객사가 <b>이미 해당되는 사유를 갖고 있는데 모르는 경우</b>가 매우 많습니다.
+    특히 벤처·이노비즈 인증, 국가 R&amp;D 수행 이력, 해외 출원 예정은 확인만 하면 바로 요건이 충족됩니다.
+    아래는 실무에서 자주 쓰이는 유형이며, <b>전체 목록과 최신 개정 사항은 공식 페이지에서 확인</b>하십시오.
+  </p>
+  <div class="grid3">
+    <div class="card">
+      <h3 style="color:var(--pat)">기업 지위 · 인증 기반</h3>
+      <div class="reasons">
+        <div class="rsn"><span><b>벤처기업 확인</b>을 받은 기업의 출원</span></div>
+        <div class="rsn"><span><b>기술혁신형 중소기업(이노비즈)</b>으로 선정된 기업의 출원</span></div>
+        <div class="rsn"><span><b>직무발명보상 우수기업</b> 선정 기업의 출원</span></div>
+        <div class="rsn"><span><b>지식재산 경영인증</b>을 받은 기업의 출원</span></div>
+        <div class="rsn"><span>국가·지방자치단체의 직무에 관한 출원 (국공립대 TLO 포함)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--tm)">사업 · 실시 기반</h3>
+      <div class="reasons">
+        <div class="rsn"><span>출원인이 <b>발명을 실시 중이거나 실시 준비 중</b>인 출원</span></div>
+        <div class="rsn"><span>출원공개 후 <b>제3자가 업으로서 무단 실시</b> 중인 출원</span></div>
+        <div class="rsn"><span><b>수출 촉진</b>에 직접 관련된 출원</span></div>
+        <div class="rsn"><span><b>국가 연구개발사업</b>의 결과물에 관한 출원</span></div>
+        <div class="rsn"><span><b>조약 우선권 주장의 기초</b>가 되는 출원 (해외 출원 예정)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--des)">정책 · 기술 분야 기반</h3>
+      <div class="reasons">
+        <div class="rsn"><span><b>방위산업</b> 분야 출원</span></div>
+        <div class="rsn"><span><b>기후변화 대응 · 녹색기술</b> 관련 출원</span></div>
+        <div class="rsn"><span><b>인공지능, 사물인터넷 등 첨단기술</b> 관련 출원</span></div>
+        <div class="rsn"><span><b>감염병 대응</b> 등 재난 관련 출원</span></div>
+        <div class="rsn"><span><b>특허심사하이웨이(PPH)</b> 등 외국 특허청과 합의된 출원</span></div>
+        <div class="rsn"><span>전문기관에 <b>선행기술조사를 의뢰</b>한 출원</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note warnbox" style="margin-top:14px">
+    <b>⚠ 사유 목록은 개정이 잦습니다</b> — 첨단산업 육성 정책에 따라 대상 기술 분야가 수시로 추가·조정됩니다.
+    실제 신청 시에는 반드시 <b>지식재산처 공식 안내와 우선심사의 신청에 관한 고시</b>를 확인하십시오.
+  </div>
+</section>
+
+<!-- ===== 8. 진단 ===== -->
+<section id="diag">
+  <h2>상황별 제도 추천 <small>Which system fits your situation</small></h2>
+  <p class="sec-desc">
+    고객사 상황을 선택하면 검토해야 할 제도를 우선순위대로 보여줍니다.
+    <b>참고용 가이드</b>이며 최종 판단은 변리사 상담과 공식 요건 확인이 필요합니다.
+  </p>
+  <div class="diag">
+    <div class="field">
+      <label>1. 확보하려는 권리 · Type of right</label>
+      <div class="segs" id="seg-type">
+        <button class="seg on" data-v="patent">특허 · 실용신안</button>
+        <button class="seg" data-v="tm">상표</button>
+        <button class="seg" data-v="design">디자인</button>
+      </div>
+    </div>
+
+    <div class="field" id="wrap-class" hidden>
+      <label>2. 물품류 · Locarno class (디자인 전용)</label>
+      <div class="segs" id="seg-class">
+        <button class="seg on" data-v="general">일반 물품 (심사등록출원)</button>
+        <button class="seg" data-v="partial">유행성 7개 류 (1·2·3·5·9·11·19류)</button>
+        <button class="seg" data-v="unknown">잘 모르겠음</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>3. 해당되는 상황을 모두 선택 · Select all that apply</label>
+      <div class="checks" id="checks">
+        <label class="chk"><input type="checkbox" value="copy"><span>제3자가 이미 모방·무단 사용 중<em>Third-party infringement ongoing</em></span></label>
+        <label class="chk"><input type="checkbox" value="using"><span>당사가 이미 실시·사용 중이거나 준비 중<em>Already in use or preparing</em></span></label>
+        <label class="chk"><input type="checkbox" value="launch"><span>제품 출시 · 사업화가 임박<em>Product launch imminent</em></span></label>
+        <label class="chk"><input type="checkbox" value="unreleased"><span>아직 미공개 신제품, 출시 전까지 숨기고 싶음<em>Unreleased, needs confidentiality</em></span></label>
+        <label class="chk"><input type="checkbox" value="overseas"><span>해외 출원 예정 (조약 우선권 활용)<em>Foreign filing planned</em></span></label>
+        <label class="chk"><input type="checkbox" value="cert"><span>벤처기업 · 이노비즈 등 인증 보유<em>Venture / Inno-Biz certified</em></span></label>
+        <label class="chk"><input type="checkbox" value="rnd"><span>국가 R&amp;D 과제 결과물<em>Government R&amp;D outcome</em></span></label>
+        <label class="chk"><input type="checkbox" value="multi"><span>하나의 제품에 여러 권리를 함께 출원<em>Multiple rights, one product</em></span></label>
+        <label class="chk"><input type="checkbox" value="funding"><span>투자 유치 · 조달 등록 등 등록증이 필요<em>Need registration certificate</em></span></label>
+      </div>
+    </div>
+
+    <div class="results" id="results"></div>
+    <div class="note" style="margin-top:14px;font-size:11.5px">
+      본 추천은 제도의 일반적 취지에 따른 것으로, 개별 출원의 등록 가능성이나 요건 충족 여부를 판단하지 않습니다.
+      <span style="color:var(--dim)">General guidance only — not a legal determination.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. 주의사항 ===== -->
+<section id="caution">
+  <h2>실무 주의사항 <small>Practical cautions</small></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--warn)">공통 유의사항</h3>
+      <div class="row"><span class="rk">착각 방지</span><span class="rv"><b>빨리 = 잘 등록</b>이 아닙니다. 거절될 건은 더 빨리 거절됩니다.</span></div>
+      <div class="row"><span class="rk">선행조사</span><span class="rv">가속 신청 전에 <b>선행기술·선행상표 조사</b>를 먼저 하는 것이 비용 효율적입니다.</span></div>
+      <div class="row"><span class="rk">대응 속도</span><span class="rv">심사가 빨라지면 <b>의견제출통지 대응 기한도 빨리</b> 옵니다. 내부 대응 인력을 확보해 두어야 합니다.</span></div>
+      <div class="row"><span class="rk">증빙 품질</span><span class="rv">신청 설명서의 <b>사유 소명이 부실하면 불인정</b>됩니다. 사진·계약서·매출자료 등 구체적 자료가 관건입니다.</span></div>
+      <div class="row"><span class="rk">비용</span><span class="rv">관납료 외에 <b>전문기관 조사비용·대리인 수수료</b>가 추가될 수 있습니다.</span></div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--warn)">디자인 특유의 함정</h3>
+      <div class="row"><span class="rk">류 선택</span><span class="rv">유행성 7개 류는 <b>일부심사등록출원이 강제</b>됩니다. 선택 사항이 아닙니다.</span></div>
+      <div class="row"><span class="rk">권리 안정성</span><span class="rv">일부심사등록은 실체심사를 일부 생략하므로 <b>등록 후 이의신청·무효 위험</b>이 상대적으로 큽니다.</span></div>
+      <div class="row"><span class="rk">이의 기한</span><span class="rv">등록공고일 후 <b>3개월</b>이 지나면 이의신청은 불가하므로, 경쟁사 모니터링 체계가 필요합니다.</span></div>
+      <div class="row"><span class="rk">비밀디자인</span><span class="rv">비밀 상태에서는 <b>증명서면 제시 경고 없이 침해금지청구 불가</b>, 과실 추정도 배제됩니다.</span></div>
+      <div class="row"><span class="rk">신규성 상실</span><span class="rv">전시회·SNS·크라우드펀딩 <b>선공개 후 출원</b>은 예외 규정 요건을 충족해야 구제됩니다.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. Q&A ===== -->
+<section id="talking">
+  <h2>고객 상담 Q&amp;A <small>Key talking points</small></h2>
+  <div class="grid2">
+    <div class="tp"><div class="q">Q. 우선심사를 하면 등록이 잘 되나요?</div>
+      <div class="a">아닙니다. <b>심사 순서만 앞당길 뿐 심사 기준은 동일</b>합니다. 오히려 거절이유도 빨리 받게 됩니다. 다만 이것이 단점만은 아닌 것이, 등록 가능성을 <b>일찍 알게 되어 사업 판단을 조기에</b> 내릴 수 있습니다.</div></div>
+
+    <div class="tp"><div class="q">Q. 우선심사와 일괄심사, 뭐가 다른가요?</div>
+      <div class="a">우선심사는 <b>"이 한 건을 빨리"</b>이고, 일괄심사는 <b>"이 제품에 걸린 여러 건을 같은 시기에"</b>입니다. 목적이 속도냐 동시성이냐가 다릅니다. 신제품 출시를 앞두고 특허·상표·디자인을 함께 냈다면 일괄심사가 더 적합합니다.</div></div>
+
+    <div class="tp"><div class="q">Q. 우리 디자인은 일부심사 대상인가요?</div>
+      <div class="a">물품류로 결정됩니다. 로카르노 분류 <b>제1·2·3·5·9·11·19류</b>에 해당하면 일부심사등록출원으로만 출원해야 합니다. 의류·가방·신발·문구·포장용기·장식품 등이 대표적입니다. 그 외 물품은 일반 심사등록출원입니다.</div></div>
+
+    <div class="tp"><div class="q">Q. 일부심사등록이면 권리가 약한 건가요?</div>
+      <div class="a">등록 자체의 효력은 동일하지만, <b>신규성 등을 심사하지 않고 등록되므로</b> 나중에 이의신청이나 무효심판으로 다투어질 여지가 상대적으로 큽니다. 빠른 등록과 권리 안정성을 맞바꾼 구조라고 설명하시면 됩니다.</div></div>
+
+    <div class="tp"><div class="q">Q. 비밀디자인으로 하면 침해 대응이 안 되나요?</div>
+      <div class="a">완전히 막히는 건 아니지만 <b>절차가 하나 더 붙습니다.</b> 침해금지청구를 하려면 특허청장으로부터 증명받은 서면을 제시해 경고한 뒤여야 하고, 침해자의 과실 추정도 적용되지 않습니다. <b>즉시 대응이 필요한 상황이라면 비밀 기간을 단축</b>하는 것이 낫습니다.</div></div>
+
+    <div class="tp"><div class="q">Q. 비밀 기간은 나중에 바꿀 수 있나요?</div>
+      <div class="a">가능합니다. 지정한 기간을 <b>연장하거나 단축하는 청구</b>를 할 수 있습니다. 출시 일정이 앞당겨졌다면 단축해서 공개 전환 후 정상적으로 권리를 행사하는 것이 실무적입니다.</div></div>
+
+    <div class="tp"><div class="q">Q. 디자인 신속심사와 우선심사 중 뭘 신청하나요?</div>
+      <div class="a">출원의 종류가 갈라줍니다. <b>일부심사등록출원이면 신속심사</b>, <b>심사등록출원이면 우선심사</b>입니다. 둘 중 무엇을 고를지 고민할 필요 없이, 물품류를 확인하면 자동으로 결정됩니다.</div></div>
+
+    <div class="tp"><div class="q">Q. 비용 대비 효과가 있을까요?</div>
+      <div class="a">권리 확보가 늦어져서 놓치는 것(투자 실사 지연, 조달 입찰 제외, 모방품 방치, 해외 출원 시한 도과)의 크기와 비교해야 합니다. <b>등록증이 필요한 구체적 일정이 있는 경우</b>에는 대부분 효과가 명확하고, 방어 목적의 일반 출원이라면 서두를 이유가 적습니다.</div></div>
+  </div>
+</section>
+
+<!-- ===== 11. 링크 ===== -->
+<section id="links">
+  <h2>공식 페이지 바로가기 <small>Official pages</small></h2>
+  <div class="grid3">
+    <a class="lnk" href="https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200225" target="_blank" rel="noopener noreferrer">
+      <span class="lt"><span class="lk">특허 우선심사제도</span><span class="le">kipo.go.kr · SCD0200225</span></span>↗</a>
+    <a class="lnk" href="https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200116" target="_blank" rel="noopener noreferrer">
+      <span class="lt"><span class="lk">특허 일괄심사제도</span><span class="le">kipo.go.kr · SCD0200116</span></span>↗</a>
+    <a class="lnk" href="https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200243" target="_blank" rel="noopener noreferrer">
+      <span class="lt"><span class="lk">상표 우선심사제도</span><span class="le">kipo.go.kr · SCD0200243</span></span>↗</a>
+    <a class="lnk" href="https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200248" target="_blank" rel="noopener noreferrer">
+      <span class="lt"><span class="lk">디자인 우선심사제도</span><span class="le">kipo.go.kr · SCD0200248</span></span>↗</a>
+    <a class="lnk" href="https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200250" target="_blank" rel="noopener noreferrer">
+      <span class="lt"><span class="lk">비밀디자인제도</span><span class="le">kipo.go.kr · SCD0200250</span></span>↗</a>
+    <a class="lnk" href="https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200255" target="_blank" rel="noopener noreferrer">
+      <span class="lt"><span class="lk">디자인일부심사등록제도</span><span class="le">kipo.go.kr · SCD0200255</span></span>↗</a>
+    <a class="lnk" href="https://www.kipo.go.kr/ko/kpoContentView.do?menuCd=SCD0200257" target="_blank" rel="noopener noreferrer">
+      <span class="lt"><span class="lk">디자인 신속심사등록제도</span><span class="le">kipo.go.kr · SCD0200257</span></span>↗</a>
+    <a class="lnk" href="https://www.patent.go.kr/" target="_blank" rel="noopener noreferrer">
+      <span class="lt"><span class="lk">특허로 (전자출원)</span><span class="le">patent.go.kr · 출원·신청 창구</span></span>↗</a>
+    <a class="lnk" href="https://www.kipris.or.kr/" target="_blank" rel="noopener noreferrer">
+      <span class="lt"><span class="lk">KIPRIS 특허정보검색</span><span class="le">kipris.or.kr · 선행조사</span></span>↗</a>
+  </div>
+</section>
+
+<footer>
+  본 자료는 특허법·상표법·디자인보호법 및 지식재산처(구 특허청) 공개 자료를 바탕으로 정리한 <b>참고용 요약본</b>이며, 법률 자문이 아닙니다.
+  수수료, 평균 처리기간, 우선심사 신청사유 목록은 관련 고시·규칙 개정에 따라 변경될 수 있으므로,
+  실제 출원 전략 수립 및 신청 시에는 반드시 <b>공식 안내와 변리사 상담</b>을 통해 확인하시기 바랍니다. 최종 확인 2026년 8월.<br>
+  This is an unofficial summary for reference only and does not constitute legal advice. Please consult a patent attorney and verify against official KIPO guidance.
+</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let rType = 'patent', rClass = 'general';
+
+function segInit(sel, cb){
+  document.querySelectorAll(sel + ' .seg').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll(sel + ' .seg').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); cb(b.dataset.v);
+  }));
+}
+segInit('#seg-type', v => { rType = v; $('#wrap-class').hidden = (v !== 'design'); run(); });
+segInit('#seg-class', v => { rClass = v; run(); });
+
+document.querySelectorAll('#checks input').forEach(c => c.addEventListener('change', e => {
+  e.target.closest('.chk').classList.toggle('on', e.target.checked); run();
+}));
+
+function run(){
+  const s = {};
+  document.querySelectorAll('#checks input:checked').forEach(c => s[c.value] = true);
+  const urgent = s.copy || s.using || s.launch || s.overseas || s.cert || s.rnd || s.funding;
+  const out = [];
+
+  if(rType === 'patent'){
+    const r = [];
+    if(s.copy) r.push('제3자 무단 실시');
+    if(s.using) r.push('출원인 실시(준비) 중');
+    if(s.overseas) r.push('조약 우선권 주장의 기초');
+    if(s.cert) r.push('벤처·이노비즈 인증 보유');
+    if(s.rnd) r.push('국가 R&D 결과물');
+    out.push({p: r.length ? 1 : (urgent ? 2 : 3), n:'특허 우선심사제도', e:'특허법 제61조',
+      m: r.length ? `해당 사유: <b>${r.join('</b> / <b>')}</b> — 요건에 부합할 가능성이 높습니다.`
+                  : '뚜렷한 신청사유가 확인되지 않았습니다. 전문기관 선행기술조사 의뢰 등 다른 사유 해당 여부를 검토해 보십시오.'});
+    out.push({p: s.multi ? 1 : 3, n:'특허 일괄심사제도', e:'제품 단위 동시 권리화',
+      m: s.multi ? '하나의 제품에 여러 권리를 출원하셨다면 <b>일괄심사가 최우선 검토 대상</b>입니다. 출시일에 맞춰 권리를 동시에 확보할 수 있습니다.'
+                 : '단일 출원이라면 실익이 크지 않습니다. 향후 상표·디자인을 함께 출원할 계획이 있다면 재검토하십시오.'});
+  }
+
+  if(rType === 'tm'){
+    const r = [];
+    if(s.copy) r.push('제3자 무단 사용');
+    if(s.using) r.push('지정상품 사용(준비) 중');
+    if(s.overseas) r.push('조약 우선권·마드리드 출원의 기초');
+    out.push({p: r.length ? 1 : (s.launch || s.funding ? 2 : 3), n:'상표 우선심사제도', e:'상표법 제53조',
+      m: r.length ? `해당 사유: <b>${r.join('</b> / <b>')}</b> — 사용 증빙 자료를 준비해 신청을 검토하십시오.`
+                  : '사용 사실 또는 무단사용 정황이 확인되면 신청 가능합니다. 사용 준비 중임을 보여주는 자료(발주서, 시안, 도메인 등)도 인정될 수 있습니다.'});
+    out.push({p: s.multi ? 1 : 3, n:'일괄심사 (상표 포함)', e:'제품 단위 동시 권리화',
+      m: s.multi ? '제품명·로고를 특허·디자인과 <b>함께 심사</b>받아 출시 시점에 맞출 수 있습니다.'
+                 : '상표 단독 출원이라면 우선심사만으로 충분합니다.'});
+    out.push({p:4, n:'선행상표 검색 (선행 과제)', e:'KIPRIS 등',
+      m:'우선심사는 등록 가능성을 높이지 않습니다. <b>신청 전 유사 선등록상표 확인</b>이 비용 낭비를 막는 첫 단계입니다.'});
+  }
+
+  if(rType === 'design'){
+    const isPartial = rClass === 'partial';
+    const unknown = rClass === 'unknown';
+
+    if(unknown){
+      out.push({p:1, n:'먼저 물품류부터 확인하십시오', e:'로카르노 분류',
+        m:'디자인은 물품류에 따라 절차가 <b>강제로 갈립니다</b>. 제1·2·3·5·9·11·19류(식품, 의류·패션잡화, 여행용품·신변용품, 섬유·직물, 포장·용기, 장식용품, 문구·사무용품)에 해당하면 <b>일부심사등록출원이 의무</b>이고, 그 외는 심사등록출원입니다.'});
+    }
+
+    if(isPartial || unknown){
+      out.push({p: isPartial ? 1 : 3, n:'디자인일부심사등록제도', e:'유행성 7개 물품류 의무 적용',
+        m: isPartial ? '해당 물품류는 <b>선택이 아니라 의무</b>입니다. 신규성 등 실체심사 일부가 생략되어 빠르게 등록되지만, 등록공고일 후 <b>3개월 내 이의신청</b> 대상이 되므로 권리 안정성은 상대적으로 낮습니다.'
+                     : '유행성 7개 류에 해당하는 경우에만 적용됩니다.'});
+      out.push({p: (isPartial && (s.copy || s.using || s.launch)) ? 1 : (isPartial ? 2 : 4), n:'디자인 신속심사제도', e:'일부심사등록출원 전용 가속',
+        m: (isPartial && (s.copy || s.using || s.launch))
+            ? '모방 발생 또는 실시(준비) 정황이 있으므로 <b>신속심사 신청이 강력히 권장</b>됩니다. 디자인 권리화 경로 중 가장 빠릅니다.'
+            : '일부심사등록출원 중 제3자 실시, 출원인 실시(준비), 정보제공이 있는 경우 신청할 수 있습니다.'});
+    }
+
+    if(!isPartial){
+      const r = [];
+      if(s.copy) r.push('제3자 무단 실시');
+      if(s.using) r.push('출원인 실시(준비) 중');
+      if(s.overseas) r.push('조약 우선권 주장의 기초');
+      if(s.cert) r.push('벤처·이노비즈 인증 보유');
+      if(s.rnd) r.push('국가 R&D 결과물');
+      out.push({p: r.length ? 1 : (urgent ? 2 : 3), n:'디자인 우선심사제도', e:'디자인보호법 제61조 · 심사등록출원용',
+        m: r.length ? `해당 사유: <b>${r.join('</b> / <b>')}</b> — 심사등록출원의 순위를 앞당길 수 있습니다.`
+                    : '뚜렷한 신청사유가 확인되지 않았습니다. 실시 준비 정황이나 인증 보유 여부를 다시 확인해 보십시오.'});
+    }
+
+    out.push({p: s.unreleased ? 1 : (s.launch || s.copy ? 4 : 3), n:'비밀디자인제도', e:'디자인보호법 제43조 · 최대 3년',
+      m: s.unreleased
+          ? '미공개 신제품이므로 <b>비밀디자인 청구가 유효한 선택</b>입니다. 다만 비밀 기간 중에는 증명서면 제시 경고 없이 침해금지청구를 할 수 없고 과실 추정도 배제되므로, 출시와 동시에 <b>기간 단축 청구</b>를 계획해 두십시오.'
+          : (s.copy ? '이미 모방이 발생했다면 비밀 유지의 실익이 없고 <b>권리 행사만 어려워집니다.</b> 권장하지 않습니다.'
+                    : '이미 시장에 노출된 디자인이라면 실익이 크지 않습니다.')});
+
+    if(s.multi) out.push({p:2, n:'일괄심사 (디자인 포함)', e:'제품 단위 동시 권리화',
+      m:'디자인을 특허·상표와 함께 출원하셨다면 <b>같은 시기에 등록</b>되도록 일괄심사를 병행 검토하십시오.'});
+  }
+
+  out.sort((a,b) => a.p - b.p);
+
+  $('#results').innerHTML = out.map(o => {
+    const cls = o.p === 1 ? 'a' : (o.p === 2 ? 'b' : 'c');
+    const ic  = o.p === 1 ? '1' : (o.p === 2 ? '2' : '·');
+    const lb  = o.p === 1 ? '우선 검토' : (o.p === 2 ? '검토 권장' : '참고');
+    return `<div class="res ${cls}"><span class="ic">${ic}</span>
+      <span><span class="rt">${o.n}
+      <span style="font-weight:600;font-size:10px;color:var(--dim);margin-left:4px">${lb}</span>
+      <span style="display:block;font-weight:500;color:var(--dim);font-size:11px;margin-top:1px">${o.e}</span></span>
+      <span class="rr">${o.m}</span></span></div>`;
+  }).join('');
+}
+run();
+</script>
+</body>
+</html>
