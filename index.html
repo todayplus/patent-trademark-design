@@ -26,28 +26,8 @@
   .wrap{max-width:1220px;margin:0 auto;padding:30px 20px 70px}
   a{color:inherit}
 
-  /* ===== 공통 사이트 헤더 ===== */
-  .sitebar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 90%,transparent);
-    backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .sitebar-in{max-width:1220px;margin:0 auto;padding:0 20px;height:54px;
-    display:flex;align-items:center;justify-content:space-between;gap:14px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
-  .brand .mark{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
-    background:linear-gradient(135deg,var(--accent),#8b7bff);color:#fff;font-size:14px;font-weight:800;letter-spacing:-.5px}
-  .brand .btxt{font-size:13.5px;font-weight:800;letter-spacing:-.2px;line-height:1.25;white-space:nowrap}
-  .brand .btxt small{display:block;font-size:10.5px;font-weight:500;color:var(--dim);letter-spacing:0;margin-top:1px}
-  .brand:hover .btxt{color:var(--accent)}
-  .tabs{display:flex;gap:5px;flex:none;overflow-x:auto;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{padding:7px 14px;border-radius:9px;text-decoration:none;font-size:12.5px;font-weight:700;
-    color:var(--sub);line-height:1.25;border:1px solid transparent;transition:.15s;white-space:nowrap}
-  .tab span{display:block;font-size:9.5px;font-weight:500;color:var(--dim);margin-top:1px}
-  .tab:hover{background:var(--card2);color:var(--txt)}
-  .tab.on{background:var(--card);border-color:var(--line);color:var(--txt);box-shadow:inset 0 -2px 0 var(--accent)}
-  .tab.on span{color:var(--sub)}
-
   /* ===== 섹션 내비 ===== */
-  .topnav{position:sticky;top:54px;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  .topnav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
     backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin:-30px -20px 26px;padding:11px 20px;
     display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
   .topnav::-webkit-scrollbar{display:none}
@@ -62,7 +42,7 @@
   h1 small{display:block;font-size:14px;font-weight:500;color:var(--sub);letter-spacing:0;margin-top:6px}
   .lede{margin-top:14px;font-size:14.5px;color:var(--sub);max-width:790px}
 
-  section{margin-top:44px;scroll-margin-top:124px}
+  section{margin-top:44px;scroll-margin-top:70px}
   h2{font-size:20px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
   h2::before{content:'';width:4px;height:19px;background:var(--accent);border-radius:2px}
   h2 small{font-size:12px;font-weight:500;color:var(--dim);letter-spacing:0}
@@ -178,36 +158,12 @@
   footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);line-height:1.8}
   @media(max-width:600px){
     .wrap{padding:22px 14px 50px}h1{font-size:23px}.row .rk{width:64px}
-    .sitebar-in{height:50px;padding:0 14px;gap:8px}.brand .btxt small{display:none}
-    .tab{padding:6px 10px;font-size:11.5px}.tab span{display:none}
-    .topnav{top:50px}section{scroll-margin-top:112px}
+    .topnav{margin:-22px -14px 22px;padding:11px 14px}section{scroll-margin-top:62px}
   }
-  @media print{body{background:#fff}.sitebar,.topnav{display:none}}
+  @media print{body{background:#fff}.topnav{display:none}}
 </style>
 </head>
 <body>
-
-<nav class="sitebar">
-  <div class="sitebar-in">
-    <a class="brand" href="index.html">
-      <span class="mark">R</span>
-      <span class="btxt">R&amp;D Support Hub<small>정부 R&amp;D 지원기관 · 지원사업 안내</small></span>
-    </a>
-    <div class="tabs">
-      <a class="tab" href="index.html">기관 링크<span>Agency Links</span></a>
-      <a class="tab" href="tips.html">TIPS 안내<span>TIPS Guide</span></a>
-      <a class="tab" href="ip.html">지식재산 제도<span>IP Systems</span></a>
-    </div>
-  </div>
-</nav>
-<script>
-(function(){
-  var p = location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.tab').forEach(function(t){
-    if(t.getAttribute('href') === p) t.classList.add('on');
-  });
-})();
-</script>
 
 <div class="wrap">
 
@@ -585,7 +541,7 @@
         <div class="row"><span class="rk">공보게재</span><span class="rv">서지사항 등만 게재되고 <b>도면은 비밀기간 만료 후 게재</b></span></div>
         <div class="row"><span class="rk">열람예외</span><span class="rv">출원인 동의, 이해관계인의 정당한 청구, 법원·심판 절차상 요구 등의 경우 열람 가능</span></div>
         <div class="row"><span class="rk">권리행사 제약</span><span class="rv" style="color:var(--no)">
-          비밀디자인은 <b>침해금지청구권 행사 전에 특허청장으로부터 증명받은 서면을 제시하여 경고</b>해야 합니다.
+          비밀디자인은 <b>침해금지청구권 행사 전에 지식재산처장으로부터 증명받은 서면을 제시하여 경고</b>해야 합니다.
           또한 침해자의 <b>과실 추정 규정이 적용되지 않아</b> 손해배상 입증 부담이 커집니다.
         </span></div>
       </div>
@@ -736,7 +692,7 @@
       <div class="a">등록 자체의 효력은 동일하지만, <b>신규성 등을 심사하지 않고 등록되므로</b> 나중에 이의신청이나 무효심판으로 다투어질 여지가 상대적으로 큽니다. 빠른 등록과 권리 안정성을 맞바꾼 구조라고 설명하시면 됩니다.</div></div>
 
     <div class="tp"><div class="q">Q. 비밀디자인으로 하면 침해 대응이 안 되나요?</div>
-      <div class="a">완전히 막히는 건 아니지만 <b>절차가 하나 더 붙습니다.</b> 침해금지청구를 하려면 특허청장으로부터 증명받은 서면을 제시해 경고한 뒤여야 하고, 침해자의 과실 추정도 적용되지 않습니다. <b>즉시 대응이 필요한 상황이라면 비밀 기간을 단축</b>하는 것이 낫습니다.</div></div>
+      <div class="a">완전히 막히는 건 아니지만 <b>절차가 하나 더 붙습니다.</b> 침해금지청구를 하려면 지식재산처장으로부터 증명받은 서면을 제시해 경고한 뒤여야 하고, 침해자의 과실 추정도 적용되지 않습니다. <b>즉시 대응이 필요한 상황이라면 비밀 기간을 단축</b>하는 것이 낫습니다.</div></div>
 
     <div class="tp"><div class="q">Q. 비밀 기간은 나중에 바꿀 수 있나요?</div>
       <div class="a">가능합니다. 지정한 기간을 <b>연장하거나 단축하는 청구</b>를 할 수 있습니다. 출시 일정이 앞당겨졌다면 단축해서 공개 전환 후 정상적으로 권리를 행사하는 것이 실무적입니다.</div></div>

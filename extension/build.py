@@ -7,7 +7,7 @@
 
 CFG = {
     "slug": "patent-trademark-design",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "name": "지식재산 심사 특례제도 안내",
     "short_name": "심사특례",
     "desc": "특허·상표·디자인의 우선심사, 일괄심사, 비밀디자인, 일부심사등록, 신속심사 제도를 권리별로 비교합니다.",
@@ -16,7 +16,7 @@ CFG = {
     "page": "index.html",
     "copy": [],
     "icon": "extension/shared/app-icon.png",
-    "css": "\n/* 이 저장소에 없는 다른 페이지로 가는 상단 탭은 확장앱에서 숨김 */\n.sitebar .tabs{display:none}\n",
+    "css": "",
     "replace": []
 }
 
